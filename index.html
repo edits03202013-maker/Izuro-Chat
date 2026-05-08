@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izohlar Tizimi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Fikr bildiring</h2>
+    
+    <div class="input-group">
+        <label>Ismingiz:</label>
+        <input type="text" id="userName" placeholder="Ismingizni kiriting...">
+    </div>
+
+    <div class="input-group">
+        <label>Izohingiz:</label>
+        <textarea id="userComment" rows="3" placeholder="Fikringizni yozing..."></textarea>
+    </div>
+
+    <button onclick="addComment()">Yuborish</button>
+
+    <hr>
+
+    <div id="commentsList">
+        </div>
+</div>
+
+<script>
+
+    window.onload = function() {
+        displayComments();
+    };
+
+    function addComment() {
+        const name = document.getElementById('userName').value;
+        const comment = document.getElementById('userComment').value;
+
+        if (name === '' || comment === '') {
+            alert("Iltimos, hamma joyni to'ldiring!");
+            return;
+        }
+
+        const newComment = {
+            name: name,
+            text: comment
+        };
+
+
+        let comments = JSON.parse(localStorage.getItem('myComments')) || [];
+        
+
+        comments.push(newComment);
+        
+
+        localStorage.setItem('myComments', JSON.stringify(comments));
+
+        // Formani tozalash
+        document.getElementById('userName').value = '';
+        document.getElementById('userComment').value = '';
+
+        displayComments();
+    }
+
+    function displayComments() {
+        const commentsList = document.getElementById('commentsList');
+        let comments = JSON.parse(localStorage.getItem('myComments')) || [];
+        
+        commentsList.innerHTML = '';
+
+        comments.forEach(function(item) {
+            commentsList.innerHTML += `
+                <div class="comment-card">
+                    <strong>${item.name}</strong>
+                    <span>${item.text}</span>
+                </div>
+            `;
+        });
+    }
+</script>
+
+</body>
+</html>
